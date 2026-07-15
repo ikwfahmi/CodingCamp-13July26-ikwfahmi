@@ -1,0 +1,623 @@
+/* ==========================================================================
+   To-Do Life Dashboard Styles
+   Reference: purple-to-blue gradient background, white card widgets
+   ==========================================================================
+   1.  Design Tokens
+   2.  Reset & Base
+   3.  Body Background
+   4.  Page Layout
+   5.  Clock Card (header)
+   6.  Widget Cards (shared)
+   7.  Timer Widget
+   8.  Tasks Widget
+   9.  Quick Links Widget
+   10. Forms, Inputs & Buttons
+   11. Validation & Messages
+   12. Responsive ≤ 600 px
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. Design Tokens
+   ========================================================================== */
+
+:root[data-theme="light"] {
+  --surface:      #ffffff;
+  --surface-alt:  #f3f4f6;
+  --text:         #1f2937;
+  --text-muted:   #6b7280;
+  --accent:       #6366f1;
+  --accent-hover: #4f46e5;
+  --border:       #e5e7eb;
+  --shadow:       0 4px 24px rgba(0, 0, 0, 0.10);
+  --shadow-sm:    0 2px 8px  rgba(0, 0, 0, 0.08);
+  --danger:       #ef4444;
+  --danger-hover: #dc2626;
+  --warning:      #f59e0b;
+  --body-bg:      linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+:root[data-theme="dark"] {
+  --surface:      #1e1b4b;
+  --surface-alt:  #2d2a5e;
+  --text:         #e0e7ff;
+  --text-muted:   #a5b4fc;
+  --accent:       #818cf8;
+  --accent-hover: #a5b4fc;
+  --border:       rgba(255, 255, 255, 0.10);
+  --shadow:       0 4px 24px rgba(0, 0, 0, 0.40);
+  --shadow-sm:    0 2px 8px  rgba(0, 0, 0, 0.30);
+  --danger:       #f87171;
+  --danger-hover: #ef4444;
+  --warning:      #fbbf24;
+  --body-bg:      linear-gradient(135deg, #312e81 0%, #4c1d95 100%);
+}
+
+
+/* ==========================================================================
+   2. Reset & Base
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* Smooth theme transitions */
+body,
+.widget,
+.clock-card,
+input,
+button {
+  transition: background-color 150ms ease, color 150ms ease,
+              border-color 150ms ease;
+}
+
+
+/* ==========================================================================
+   3. Body Background — gradient wrapper
+   ========================================================================== */
+
+body {
+  background: var(--body-bg);
+  padding: 1.5rem;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 0.75rem;
+  }
+}
+
+
+/* ==========================================================================
+   4. Page Layout
+   ========================================================================== */
+
+/* Centered content wrapper */
+.dashboard-header,
+.dashboard-grid {
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Stack: clock card → widget grid */
+.dashboard-header {
+  margin-bottom: 1.25rem;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.25rem;
+  align-items: start;
+}
+
+
+/* ==========================================================================
+   5. Clock Card (header)
+   ========================================================================== */
+
+.dashboard-header {
+  position: relative;
+}
+
+/* The clock section fills the header and becomes the card */
+#clock-widget {
+  background: var(--surface);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 1.75rem 2rem 1.5rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+#time-display {
+  font-size: 2.8rem;
+  font-family: ui-monospace, 'Cascadia Code', 'Fira Code', monospace;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+#date-display {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin-top: 0.15rem;
+}
+
+#greeting {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-top: 0.2rem;
+}
+
+/* Theme toggle — positioned top-right of the clock card */
+.header-controls {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+}
+
+#theme-toggle {
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+  padding: 0;
+}
+
+#theme-toggle:hover {
+  background: var(--border);
+}
+
+#theme-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+
+/* ==========================================================================
+   6. Widget Cards (shared)
+   ========================================================================== */
+
+.widget {
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+}
+
+.widget h2 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 1rem;
+  letter-spacing: 0.01em;
+}
+
+
+/* ==========================================================================
+   7. Timer Widget
+   ========================================================================== */
+
+#timer-widget {
+  text-align: center;
+}
+
+#timer-widget h2 {
+  text-align: center;
+}
+
+#timer-display {
+  font-size: 3.75rem;
+  font-family: ui-monospace, 'Cascadia Code', 'Fira Code', monospace;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+  margin: 0.5rem 0 1.25rem;
+  line-height: 1;
+}
+
+.timer-controls {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.timer-config {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.timer-config label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.timer-config input[type="number"] {
+  width: 64px;
+}
+
+
+/* ==========================================================================
+   8. Tasks Widget
+   ========================================================================== */
+
+#task-form {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+
+#task-form input[type="text"] {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+#task-form-error {
+  min-height: 1.2em;
+}
+
+/* Sort / dedup controls */
+.task-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
+}
+
+.task-controls label {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Task list */
+#task-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.task-item:last-child {
+  border-bottom: none;
+}
+
+/* Checkbox */
+.task-item input[type="checkbox"] {
+  flex-shrink: 0;
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+/* Description text */
+.task-description {
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+  color: var(--text);
+}
+
+.task-item--completed .task-description {
+  text-decoration: line-through;
+  opacity: 0.55;
+}
+
+/* Inline edit input */
+.task-edit-input {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* Small action buttons */
+.task-edit-btn,
+.task-save-btn,
+.task-cancel-btn {
+  flex-shrink: 0;
+  font-size: 0.78rem;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.task-edit-btn:hover,
+.task-save-btn:hover,
+.task-cancel-btn:hover {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+/* Delete button — red */
+.task-delete-btn {
+  flex-shrink: 0;
+  font-size: 0.78rem;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: var(--danger);
+  color: #fff;
+  border: none;
+  white-space: nowrap;
+}
+
+.task-delete-btn:hover {
+  background: var(--danger-hover);
+}
+
+.task-edit-btn:focus-visible,
+.task-save-btn:focus-visible,
+.task-cancel-btn:focus-visible,
+.task-delete-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+
+/* ==========================================================================
+   9. Quick Links Widget
+   ========================================================================== */
+
+#link-form {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.4rem;
+}
+
+#link-form input {
+  flex: 1 1 120px;
+  min-width: 0;
+}
+
+#link-form-error {
+  min-height: 1.2em;
+}
+
+#link-max-msg {
+  font-size: 0.85rem;
+  color: var(--warning);
+  margin-top: 0.35rem;
+}
+
+/* Link chips container */
+#links-list {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+/* Each chip */
+#links-list [role="listitem"] {
+  background: var(--accent);
+  color: #fff;
+  border-radius: 20px;
+  padding: 5px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+}
+
+#links-list [role="listitem"] a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 160px;
+}
+
+#links-list [role="listitem"] a:hover {
+  text-decoration: underline;
+}
+
+#links-list [role="listitem"] a:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.8);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* × delete button inside chip */
+#links-list [role="listitem"] button {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 1rem;
+  line-height: 1;
+  padding: 0;
+  width: 1.2rem;
+  height: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+#links-list [role="listitem"] button:hover {
+  background: rgba(255, 255, 255, 0.25);
+  color: #fff;
+}
+
+#links-list [role="listitem"] button:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.8);
+  outline-offset: 2px;
+}
+
+
+/* ==========================================================================
+   10. Forms, Inputs & Buttons
+   ========================================================================== */
+
+input[type="text"],
+input[type="url"],
+input[type="number"] {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 12px;
+  background: var(--surface-alt);
+  color: var(--text);
+  font-size: 0.9rem;
+  font-family: inherit;
+}
+
+input::placeholder {
+  color: var(--text-muted);
+}
+
+input[type="text"]:focus,
+input[type="url"]:focus,
+input[type="number"]:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
+  border-color: var(--accent);
+}
+
+/* Primary button (default) */
+button {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 7px 16px;
+  font-size: 0.9rem;
+  font-family: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+button:hover {
+  background: var(--accent-hover);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+
+/* ==========================================================================
+   11. Validation & Messages
+   ========================================================================== */
+
+#task-form-error,
+#link-form-error {
+  color: var(--danger);
+  font-size: 0.82rem;
+  margin-top: 0.2rem;
+}
+
+/* localStorage unavailable banner */
+#storage-unavailable-banner {
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  padding: 10px 16px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+
+/* ==========================================================================
+   12. Responsive ≤ 600 px
+   ========================================================================== */
+
+@media (max-width: 600px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  #clock-widget {
+    padding: 1.25rem 1rem 1rem;
+  }
+
+  #time-display {
+    font-size: 2.1rem;
+  }
+
+  #greeting {
+    font-size: 1rem;
+  }
+
+  /* Stack form rows */
+  #task-form,
+  #link-form {
+    flex-wrap: wrap;
+  }
+
+  #task-form input[type="text"],
+  #link-form input {
+    flex: 1 1 100%;
+  }
+
+  .timer-controls {
+    gap: 0.4rem;
+  }
+
+  #links-list [role="listitem"] a {
+    max-width: 110px;
+  }
+}
